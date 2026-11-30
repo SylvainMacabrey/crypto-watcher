@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTracker Live — Suivi des Cryptomonnaies en Euros</title>
+    <link href="style.css" rel="stylesheet" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- En-tête de l'application -->
+        <header>
+            <h1>CryptoTracker Live</h1>
+            <p>Suivi en temps réel des cours des cryptomonnaies en Euros (API Coinbase)</p>
+        </header>
+
+        <!-- I - Affichage du prix du Bitcoin dès le chargement -->
+        <section class="card btc-hero" aria-labelledby="btc-section-title">
+            <div class="btc-info">
+                <div class="btc-icon" aria-hidden="true">₿</div>
+                <div>
+                    <div class="btc-label" id="btc-section-title">Cours de référence • Bitcoin (BTC)</div>
+                    <div class="btc-sub">Chargé automatiquement à l'ouverture de la page</div>
+                </div>
+            </div>
+            <div class="btc-price-wrapper" id="btc-hero-container">
+                <span class="loading-text">Chargement du cours BTC...</span>
+            </div>
+            <div class="currency-switcher" role="group" aria-label="Choisir la devise">
+                <button type="button" class="currency-btn active" data-currency="EUR" aria-pressed="true">EUR (€)</button>
+                <button type="button" class="currency-btn" data-currency="USD" aria-pressed="false">USD ($)</button>
+            </div>
+        </section>
+
+        <main class="dashboard-grid">
+            <!-- II - Affichage des 6 cryptos dans un tableau dynamique -->
+            <section class="card" aria-labelledby="market-list-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="market-list-title">📊 Marché des 6 Cryptos</h2>
+                    <button type="button" id="refresh-list-btn" class="btn" aria-label="Actualiser la liste des prix">
+                        <span>↻</span> Actualiser
+                    </button>
+                </div>
+
+                <div id="market-feedback" role="status" aria-live="polite"></div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Cryptomonnaie</th>
+                                <th scope="col">Symbole</th>
+                                <th scope="col" style="text-align: right;">Prix d'achat (EUR)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crypto-table-body">
+                            <!-- Généré dynamiquement en JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- III, IV & V - Sélecteur de crypto, mise à jour toutes les secondes et indicateur d'évolution -->
+            <section class="card" aria-labelledby="live-tracker-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="live-tracker-title">⚡ Suivi en Direct</h2>
+                    <span class="badge">Rafraîchissement : 1s</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="crypto-select">Choisissez une cryptomonnaie à surveiller :</label>
+                    <select id="crypto-select" name="crypto-select">
+                        <!-- Options générées dynamiquement en JavaScript -->
+                    </select>
+                </div>
+
+                <!-- Zone d'affichage ciblé et dynamique -->
+                <div id="live-display" class="live-display-box" role="region" aria-live="polite">
+                    <p class="live-placeholder">
+                        Sélectionnez une cryptomonnaie dans le menu ci-dessus pour démarrer le suivi en temps réel.
+                    </p>
+                </div>
+
+                <div class="history-section">
+                    <div class="history-header">
+                        <h3>Historique des variations</h3>
+                        <span id="history-count" class="badge">0 variation</span>
+                    </div>
+                    <p>10 dernières</p>
+                    <ul id="price-history-list" class="history-list">
+                        <li class="history-empty">Sélectionnez une crypto pour suivre son historique.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Données fournies par l'API publique Coinbase • JavaScript Pur (Vanilla JS)
+        </footer>
+    </div>
+</body>
+</html>
